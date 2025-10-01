@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Drive Preview Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 20px; text-align: center; }
+
+    /* Single Button */
+    .preview-btn {
+      padding: 12px 20px;
+      background: #841446;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .preview-btn:hover { background: #a5185a; }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 8px;
+      width: 80%;
+      max-width: 700px;
+      padding: 10px;
+      text-align: center;
+    }
+    .modal iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      font-size: 18px;
+    }
+    .close-btn {
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      background: none;
+    }
+    .open-drive-btn {
+      margin: 10px 0;
+      padding: 8px 12px;
+      background: #841446;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .open-drive-btn:hover { background: #a5185a; }
+  </style>
+</head>
+<body>
+
+  <!-- Single Button -->
+  <button class="preview-btn" id="openPreviewBtn">Preview Notes</button>
+
+  <!-- Modal -->
+  <div class="modal" id="previewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>PDF Preview</span>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <iframe id="previewFrame" src=""></iframe>
+      <button class="open-drive-btn" id="openDriveBtn">Open in Google Drive</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('previewModal');
+    const previewFrame = document.getElementById('previewFrame');
+    const openDriveBtn = document.getElementById('openDriveBtn');
+    const closeModal = document.getElementById('closeModal');
+    const openPreviewBtn = document.getElementById('openPreviewBtn');
+
+    // Google Drive link (replace with yours)
+    const driveLink = "https://drive.google.com/file/d/1yMk3sO5LdzCaPZPWn6ejM0aPXhUd1ZKV/preview";
+
+    // Open modal
+    openPreviewBtn.addEventListener('click', () => {
+      previewFrame.src = driveLink;
+      openDriveBtn.onclick = () => window.open(driveLink.replace('/preview','/view'), '_blank');
+      modal.style.display = 'flex';
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+      previewFrame.src = '';
+    });
+
+    // Close on outside click
+    window.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        previewFrame.src = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
